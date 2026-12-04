@@ -1,16 +1,27 @@
-# React + Vite
+# Portfolio — Mbaye Diouf
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personnel de **Mbaye Diouf**, développeur Web Full-Stack Junior et diplômé en Licence 3 Informatique à l’UCAD (2026).
 
-Currently, two official plugins are available:
+## Expérience mise en avant
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Stage à l’Agence Nationale de la Statistique et de la Démographie (ANSD) : développement d’une application CTI pour le centre d’appels, intégrée à Yeastar Cloud.
 
-## React Compiler
+## Projets
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Centre d’appels ANSD](https://github.com/sadikh21/plateforme-centre-appels)
+- [EduShare — Darra ji](https://github.com/sadikh21/edushare)
+- [SenAnnonces](https://github.com/sadikh21/senannonces)
+- [Application de facturation Qt/C++](https://github.com/sadikh21/facture)
 
-## Expanding the ESLint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React, Node.js, Express, Socket.IO, MySQL, Django, Python, Android Java, Retrofit, Qt/C++ et OpenVPN.
+
+## Lancer en local
+
+```bash
+npm install
+npm run dev
+```
+
+Le projet utilise React et Vite. La commande `npm run build` prépare les fichiers de production.
