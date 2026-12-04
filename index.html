@@ -1,18 +1,304 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0F14" />
-    <meta name="description" content="Portfolio de Mbaye Diouf, développeur Web Full-Stack Junior à Dakar." />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <title>Mbaye Diouf — Développeur Web Full-Stack Junior</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Mbaye Diouf, développeur web full-stack junior à Dakar. Projets web, Django et Android.">
+  <meta name="theme-color" content="#101923">
+  <title>Mbaye Diouf — Développeur web full-stack junior</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101923;
+      --muted: #59636c;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --line: #d9ddd8;
+      --green: #c8f36b;
+      --green-dark: #263b17;
+      --orange: #ff9869;
+      --blue: #a7d8ff;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #48851c; outline-offset: 4px; border-radius: 3px; }
+    .skip { position: absolute; left: -999px; top: 12px; z-index: 10; padding: 10px 14px; background: var(--green); color: var(--ink); }
+    .skip:focus { left: 12px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--green); color: var(--ink); font: 700 14px var(--mono); }
+    nav { display: flex; align-items: center; gap: 25px; font-size: 14px; }
+    nav a { text-decoration: none; color: #37424c; }
+    nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .nav-contact { padding: 10px 15px; background: var(--ink); color: var(--white); border-radius: 4px; }
+    .nav-contact:hover { background: #263746; text-decoration: none; }
+    .hero { position: relative; display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 50px; padding: 92px 0 88px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--muted); font: 12px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 2px; content: ""; background: #77a92d; }
+    h1 { max-width: 740px; margin: 0; font-size: clamp(48px, 7.2vw, 86px); line-height: .98; letter-spacing: -.075em; }
+    h1 span { color: #6d9c2b; }
+    .hero-copy { max-width: 630px; margin: 26px 0 0; color: #46515a; font-size: clamp(17px, 2vw, 20px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 46px; padding: 11px 17px; border: 1px solid var(--ink); border-radius: 4px; background: var(--ink); color: var(--white); text-decoration: none; font-size: 14px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #273744; }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: #e9eee2; }
+    .arrow { font-size: 18px; line-height: 1; }
+    .hero-card { position: relative; min-height: 320px; padding: 25px; overflow: hidden; background: var(--ink); color: var(--white); border-radius: 5px; }
+    .hero-card::before, .hero-card::after { position: absolute; content: ""; border-radius: 50%; }
+    .hero-card::before { width: 230px; height: 230px; right: -65px; top: -60px; border: 1px solid #83929b; }
+    .hero-card::after { width: 150px; height: 150px; right: -25px; top: -20px; border: 1px solid #83929b; }
+    .card-label { position: relative; z-index: 1; color: #bdc7cc; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .monogram { position: relative; z-index: 1; display: grid; width: 128px; height: 128px; margin: 33px 0 29px; place-items: center; border-radius: 50%; background: var(--green); color: var(--ink); font: 700 42px var(--serif); letter-spacing: -.08em; }
+    .hero-card strong { position: relative; z-index: 1; display: block; font-size: 20px; letter-spacing: -.03em; }
+    .hero-card p { position: relative; z-index: 1; margin: 5px 0 0; color: #c0c9ce; font-size: 14px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #d4d9d1; border-radius: 999px; color: #3d484f; font-size: 12px; }
+    .pill::before { width: 7px; height: 7px; content: ""; border-radius: 50%; background: #7fae39; }
+    section { padding: 77px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 32px; }
+    .section-kicker { margin: 0 0 8px; color: #6b9a2d; font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0; font: 400 clamp(35px, 4.7vw, 54px)/1.03 var(--serif); letter-spacing: -.055em; }
+    .section-note { max-width: 370px; margin: 0; color: var(--muted); font-size: 14px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .project { display: flex; min-height: 325px; flex-direction: column; padding: 25px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); transition: transform .2s ease, box-shadow .2s ease; }
+    .project:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #13202b0e; }
+    .project:first-child { background: #e9f3d7; border-color: #d1e1ba; }
+    .project:nth-child(2) { background: #e3f0f8; border-color: #c8deec; }
+    .project:nth-child(3) { background: #fff0e8; border-color: #f2d9cb; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .project-index { color: #65716e; font: 12px var(--mono); }
+    .project-type { padding: 6px 9px; border: 1px solid #66716b60; border-radius: 999px; color: #344138; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .project h3 { margin: 25px 0 8px; font: 400 30px/1.05 var(--serif); letter-spacing: -.04em; }
+    .project p { margin: 0; color: #46515a; font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { padding: 5px 8px; border-radius: 3px; background: #ffffff9c; color: #344047; font: 11px var(--mono); }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: auto; padding-top: 24px; color: var(--ink); font-size: 13px; font-weight: 750; text-decoration: none; }
+    .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .experience { display: grid; grid-template-columns: .44fr 1fr; gap: 42px; padding: 31px; border-radius: 5px; background: var(--ink); color: var(--white); }
+    .experience-date { color: var(--green); font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .experience h3 { margin: 12px 0 6px; font: 400 31px/1.08 var(--serif); letter-spacing: -.04em; }
+    .experience-role { margin: 0; color: #bac6cb; font-size: 14px; }
+    .experience-detail p { margin: 0 0 17px; color: #dbe1e2; }
+    .experience-detail ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+    .experience-detail li { position: relative; padding-left: 17px; color: #c0cace; font-size: 13px; }
+    .experience-detail li::before { position: absolute; left: 0; top: .65em; width: 6px; height: 6px; content: ""; border-radius: 50%; background: var(--green); }
+    .skills { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .skill-group { min-height: 150px; padding: 19px; border: 1px solid var(--line); border-radius: 4px; background: #fffefa; }
+    .skill-group h3 { margin: 0 0 13px; color: #65716d; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .skill-group p { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .about-copy { max-width: 570px; color: #45515a; font-size: 17px; }
+    .about-copy p { margin: 0 0 15px; }
+    .education { padding: 23px; border-left: 3px solid var(--green); background: #ebeee6; }
+    .education-label { margin: 0 0 7px; color: #60705c; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .education strong { display: block; font: 400 23px var(--serif); }
+    .education p { margin: 5px 0 0; color: #59636c; font-size: 14px; }
+    .contact { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; padding: 36px; overflow: hidden; border-radius: 5px; background: var(--green); }
+    .contact .section-kicker { color: #4a6725; }
+    .contact h2 { max-width: 600px; }
+    .contact p { max-width: 560px; margin: 12px 0 0; color: #40532d; }
+    .contact .button { background: var(--ink); border-color: var(--ink); }
+    .contact .button:hover { background: #273744; }
+    .contact-info { display: flex; flex-wrap: wrap; gap: 17px 25px; margin-top: 24px; }
+    .contact-info a { color: #25351a; font-size: 14px; font-weight: 700; text-underline-offset: 3px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 25px 0 35px; color: #68716f; font-size: 12px; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 65px 0; }
+      .hero-card { min-height: 270px; }
+      .monogram { width: 105px; height: 105px; margin: 24px 0 19px; font-size: 35px; }
+      .experience { grid-template-columns: 1fr; gap: 22px; }
+      .skills { grid-template-columns: repeat(2,1fr); }
+      .contact { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 16px; }
+      nav { flex-wrap: wrap; gap: 12px 18px; font-size: 13px; }
+      .nav-contact { padding: 8px 11px; }
+      .hero { padding: 55px 0; }
+      .hero-card { min-height: 255px; }
+      section { padding: 57px 0; }
+      .project-grid, .about-grid { grid-template-columns: 1fr; }
+      .project { min-height: 300px; }
+      .experience { padding: 23px; }
+      .experience-detail ul { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .skill-group { min-height: 140px; padding: 14px; }
+      .skill-group p { font-size: 13px; }
+      .contact { padding: 26px 22px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#accueil" aria-label="Mbaye Diouf, accueil"><span class="brand-mark">MD</span><span>Mbaye Diouf</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#experience">Expérience</a>
+        <a href="#competences">Compétences</a>
+        <a href="https://github.com/sadikh21" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="wrap">
+    <section class="hero" id="accueil" aria-labelledby="titre-principal" style="border-top:0">
+      <div>
+        <p class="eyebrow">Développeur web full-stack junior · Rufisque, Dakar, Sénégal</p>
+        <h1 id="titre-principal">Je conçois des outils <span>utiles.</span></h1>
+        <p class="hero-copy">Diplômé d’une Licence 3 Informatique à l’Université Cheikh Anta Diop de Dakar, j’ai développé à l’ANSD une application de centre d’appels reliée à Yeastar Cloud. Je recherche un premier poste de développeur web junior.</p>
+        <div class="hero-actions">
+          <a class="button" href="#projets">Découvrir mes projets <span class="arrow" aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="#contact">Me contacter</a>
+        </div>
+        <div class="meta-row" aria-label="Profil">
+          <span class="pill">React · Node.js</span>
+          <span class="pill">Django</span>
+          <span class="pill">Java Android</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Présentation">
+        <span class="card-label">Développeur junior · 2026</span>
+        <div class="monogram" aria-hidden="true">MD</div>
+        <strong>Mbaye Diouf</strong>
+        <p>Licence 3 Informatique · diplômé en 2026</p>
+      </aside>
+    </section>
+
+    <section id="projets" aria-labelledby="titre-projets">
+      <div class="section-head">
+        <div><p class="section-kicker">Sélection</p><h2 id="titre-projets">Projets récents</h2></div>
+        <p class="section-note">Des projets réalisés en stage et dans le cadre de ma formation, avec leurs choix techniques et fonctionnalités clés.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-top"><span class="project-index">01 / Stage ANSD</span><span class="project-type">Web · CTI</span></div>
+          <h3>Centre d’appels</h3>
+          <p>Plateforme de gestion des appels et des réclamations, connectée à Yeastar Cloud. Fiche usager à l’arrivée d’un appel, campagnes d’appels et suivi par profil.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Express</span><span class="tag">Socket.IO</span><span class="tag">MySQL</span><span class="tag">Yeastar API</span></div>
+          <a class="project-link" href="https://github.com/sadikh21/plateforme-centre-appels" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-index">02 / Projet d’examen</span><span class="project-type">Web · Éducation</span></div>
+          <h3>EduShare</h3>
+          <p>Plateforme de partage de cours, TD, TP et examens, avec accès par rôle, annonces de classe, notifications et historique des consultations.</p>
+          <div class="tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">SQLite</span></div>
+          <a class="project-link" href="https://github.com/sadikh21/edushare" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-index">03 / Projet de cours</span><span class="project-type">Android</span></div>
+          <h3>SenAnnonces</h3>
+          <p>Application mobile de petites annonces : recherche, filtres par catégorie, tri par prix, publication et appel du vendeur depuis l’annonce.</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Retrofit</span><span class="tag">Glide</span><span class="tag">Android</span></div>
+          <a class="project-link" href="https://github.com/sadikh21/senannonces" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-index">04 / Projet universitaire</span><span class="project-type">Bureau</span></div>
+          <h3>Application de facturation</h3>
+          <p>Application de bureau pour gérer les clients, les abonnements et les factures.</p>
+          <div class="tags"><span class="tag">Qt</span><span class="tag">C++</span></div>
+          <a class="project-link" href="https://github.com/sadikh21/facture" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span class="project-index">05 / Projet universitaire</span><span class="project-type">Réseau</span></div>
+          <h3>Serveur VPN</h3>
+          <p>Mise en place d’un serveur VPN avec gestion de certificats SSL/TLS.</p>
+          <div class="tags"><span class="tag">OpenVPN</span><span class="tag">SSL/TLS</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="titre-experience">
+      <div class="section-head">
+        <div><p class="section-kicker">Terrain</p><h2 id="titre-experience">Expérience</h2></div>
+        <p class="section-note">Une première expérience où le développement répondait directement aux besoins d’un centre d’appels.</p>
+      </div>
+      <article class="experience">
+        <div>
+          <span class="experience-date">Août — octobre 2026</span>
+          <h3>ANSD</h3>
+          <p class="experience-role">Stage · Développement d’une application CTI</p>
+        </div>
+        <div class="experience-detail">
+          <p>Conception d’une plateforme web de centre d’appels reliée au standard Yeastar Cloud, pour accompagner les opérateurs dans le suivi des appels et des demandes.</p>
+          <ul>
+            <li>Trois profils : administrateur, superviseur et téléopérateur</li>
+            <li>Affichage de la fiche usager à l’arrivée d’un appel</li>
+            <li>Campagnes par import Excel et activation des comptes par lien e-mail</li>
+            <li>Simulateur Yeastar et guide de déploiement Windows/Linux</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="competences" aria-labelledby="titre-competences">
+      <div class="section-head">
+        <div><p class="section-kicker">Boîte à outils</p><h2 id="titre-competences">Compétences</h2></div>
+        <p class="section-note">Les technologies sont reliées à des réalisations présentées dans ce portfolio.</p>
+      </div>
+      <div class="skills">
+        <article class="skill-group"><h3>Front-end</h3><p>HTML5 · CSS3<br>JavaScript · React</p></article>
+        <article class="skill-group"><h3>Back-end & données</h3><p>Node.js · Express<br>Django · PHP · Python<br>MySQL · SQLite · SQL</p></article>
+        <article class="skill-group"><h3>Intégration & mobile</h3><p>API REST · Yeastar Cloud<br>Socket.IO · Retrofit<br>Android · Java · Qt · C++</p></article>
+        <article class="skill-group"><h3>Langages & outils</h3><p>C · C++ · XML<br>Git · VS Code · Eclipse<br>Linux · Windows</p></article>
+      </div>
+      <div class="meta-row" aria-label="Langues parlées"><span class="pill">Français · courant</span><span class="pill">Anglais · intermédiaire</span></div>
+    </section>
+
+    <section aria-labelledby="titre-parcours">
+      <div class="section-head">
+        <div><p class="section-kicker">À propos</p><h2 id="titre-parcours">Mon parcours</h2></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Diplômé d’une Licence 3 Informatique à l’Université Cheikh Anta Diop de Dakar, j’aime construire des applications complètes, comprendre les besoins des utilisateurs et rendre les parcours simples à utiliser.</p>
+          <p>Je recherche un premier poste de développeur web junior pour contribuer à la conception et à l’évolution d’applications métier.</p>
+        </div>
+        <div class="education">
+          <p class="education-label">Formation · 2025–2026</p>
+          <strong>Licence 3 Informatique · diplômé en 2026</strong>
+          <p>Université Cheikh Anta Diop de Dakar · 2025–2026</p>
+          <strong style="margin-top:18px;font-size:20px">Baccalauréat</strong>
+          <p>Groupe Scolaire Sankoré</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="titre-contact">
+      <div class="contact">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2 id="titre-contact">Parlons de votre prochain projet.</h2>
+          <p>Disponible pour échanger sur une opportunité en développement web ou sur les projets présentés ici.</p>
+          <div class="contact-info">
+            <a href="https://github.com/sadikh21" target="_blank" rel="noopener noreferrer">GitHub · sadikh21 ↗</a>
+          </div>
+        </div>
+        <a class="button" href="https://github.com/sadikh21" target="_blank" rel="noopener noreferrer">Voir mon GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Mbaye Diouf</span>
+    <a href="#accueil">Retour en haut ↑</a>
+  </footer>
+</body>
 </html>
