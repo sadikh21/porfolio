@@ -30,80 +30,27 @@ const TOKENS = {
 };
 
 const BOOT_LINES = [
-  { prompt: "Mbaye Diouf:~$", cmd: "whoami" },
-  { out: "sadikh — étudiant Licence 3 Informatique, UCAD" },
-  { prompt: "sadikh@korommak:~$", cmd: "cat role.txt" },
-  { out: "Développeur Full-Stack · Administrateur Systèmes" },
-  { prompt: "sadikh@korommak:~$", cmd: "uptime" },
-  { out: "en apprentissage continu — depuis toujours curieux du pourquoi" },
+  { prompt: "mbaye@portfolio:~$", cmd: "whoami" },
+  { out: "Mbaye Diouf — développeur Web Full-Stack Junior" },
+  { prompt: "mbaye@portfolio:~$", cmd: "cat parcours.txt" },
+  { out: "Licence 3 Informatique · UCAD · diplômé en 2026" },
+  { prompt: "mbaye@portfolio:~$", cmd: "cat experience.txt" },
+  { out: "ANSD — application CTI connectée à Yeastar Cloud" },
 ];
 
 const SKILLS = [
-  {
-    icon: Code2,
-    label: "Développement Web",
-    items: ["React / Vite", "Django & DRF", "Architecture MVT", "REST APIs"],
-  },
-  {
-    icon: Server,
-    label: "Systèmes & Réseaux",
-    items: ["Linux (compilation noyau)", "Samba", "OpenLDAP", "FreeRADIUS", "MariaDB"],
-  },
-  {
-    icon: Network,
-    label: "Systèmes Répartis",
-    items: ["Java RMI", "Sockets TCP/UDP", "Architectures client-serveur"],
-  },
-  {
-    icon: GanttChartSquare,
-    label: "Gestion de Projet",
-    items: ["Diagrammes de Gantt", "Réseaux PERT", "Méthode du chemin critique (CPM)"],
-  },
+  { icon: Code2, label: "Développement Web", items: ["React", "Node.js", "Express.js", "Django", "PHP"] },
+  { icon: Database, label: "Données & API", items: ["MySQL", "SQLite", "API REST", "API Yeastar Cloud"] },
+  { icon: Network, label: "Temps réel & Mobile", items: ["Socket.IO", "Android (Java)", "Retrofit", "Qt (C++)"] },
+  { icon: Server, label: "Langages & Outils", items: ["JavaScript", "Python", "Java", "C/C++", "Git", "Linux"] },
 ];
 
 const PROJECTS = [
-  {
-    id: "recopedago",
-    tag: "Plateforme Web",
-    title: "Plateforme Intelligente de Recommandation Pédagogique",
-    desc: "Plateforme de recommandation de ressources pédagogiques personnalisées, bâtie avec React/Vite en frontend et Django REST Framework en backend.",
-    stack: ["React", "Vite", "Django REST Framework"],
-  },
-  {
-    id: "edushare",
-    tag: "Plateforme Web",
-    title: "EduShare — Darra ji",
-    desc: "Plateforme de partage de ressources pédagogiques pour la Licence 3, pensée pour quatre rôles utilisateurs distincts, avec interface repensée et mode sombre.",
-    stack: ["Django", "MVT", "UML"],
-  },
-  {
-    id: "plateforme-sadikh",
-    tag: "Plateforme Web",
-    title: "plateforme_SADIKH",
-    desc: "Workflow d'auto-inscription étudiants/enseignants avec validation par un administrateur et comptes en attente d'approbation.",
-    stack: ["Django", "Auth", "Context Processors"],
-  },
-  {
-    id: "infra",
-    tag: "Systèmes",
-    title: "Infrastructure Samba · LDAP · RADIUS · MariaDB",
-    desc: "Déploiement d'une infrastructure complète d'authentification et de partage de fichiers sur Ubuntu 24.04, avec script d'installation automatisé et rapport détaillé.",
-    stack: ["Samba", "OpenLDAP", "FreeRADIUS", "MariaDB", "Bash"],
-  },
-  {
-    id: "kernel",
-    tag: "Systèmes",
-    title: "Compilation d'un noyau Linux personnalisé",
-    desc: "Compilation du noyau Linux 6.9 depuis les sources sur une machine personnelle, avec résolution de contraintes d'espace disque et d'empaquetage Debian.",
-    stack: ["Linux", "Kernel 6.9", "Debian packaging"],
-  },
-  {
-    id: "gantt-pert",
-    tag: "Gestion de Projet",
-    title: "Visualisations Gantt & PERT interactives",
-    desc: "Outils de visualisation de diagrammes de Gantt et de réseaux PERT avec analyse du chemin critique, pour des projets académiques de dix tâches et plus.",
-    stack: ["CPM", "Visualisation de données"],
-  },
+  { id: "ansd", tag: "Expérience · Application métier", title: "Centre d'appels ANSD", desc: "Application CTI connectée à Yeastar Cloud : gestion des appels et réclamations, Screen Pop, campagnes d'appels et profils administrateur, superviseur et téléopérateur.", stack: ["React", "Express", "Socket.IO", "MySQL", "Yeastar Cloud"], href: "https://github.com/sadikh21/plateforme-centre-appels" },
+  { id: "edushare", tag: "Projet universitaire · Web", title: "EduShare — Darra ji", desc: "Plateforme de partage de ressources pédagogiques avec espaces adaptés aux étudiants, enseignants, responsables de classe et administrateurs.", stack: ["Django", "Python", "SQLite"], href: "https://github.com/sadikh21/edushare" },
+  { id: "senannonces", tag: "Projet universitaire · Android", title: "SenAnnonces", desc: "Application de petites annonces avec recherche, filtres, tri par prix, consultation et appel du vendeur.", stack: ["Android", "Java", "Retrofit", "Glide"], href: "https://github.com/sadikh21/senannonces" },
+  { id: "facturation", tag: "Projet universitaire · Bureau", title: "Application de facturation", desc: "Application de gestion des clients, abonnements et factures.", stack: ["Qt", "C++"], href: "https://github.com/sadikh21/facture" },
+  { id: "vpn", tag: "Projet universitaire · Réseaux", title: "Serveur VPN", desc: "Mise en place d'un serveur VPN avec gestion des certificats SSL/TLS.", stack: ["OpenVPN", "SSL/TLS"] },
 ];
 
 function useReveal() {
@@ -186,7 +133,7 @@ function BootHero() {
             <span className="dot dot-r" />
             <span className="dot dot-y" />
             <span className="dot dot-g" />
-            <span className="terminal-title">sadikh@korommak — bash</span>
+            <span className="terminal-title">mbaye@portfolio — bash</span>
           </div>
           <div className="terminal-body">
             {BOOT_LINES.slice(0, lineIdx).map((l, i) =>
@@ -225,12 +172,12 @@ function BootHero() {
         >
           <p className="eyebrow">
             <Cpu size={14} strokeWidth={2} />
-            L3 Informatique · Université Cheikh Anta Diop de Dakar
+            Développeur Web Full-Stack Junior · UCAD, Dakar
           </p>
           <h1>
-            Sadikh construit des systèmes,
+            Mbaye Diouf développe des applications utiles,
             <br />
-            du noyau à l'interface.
+            du Web au mobile.
           </h1>
           <p className="lede">
             Développeur full-stack et administrateur systèmes en formation — à l'aise
@@ -384,6 +331,8 @@ export default function Portfolio() {
         .project-card p { font-size: 13.5px; color: var(--text-secondary); flex: 1; margin: 0 0 16px 0; }
         .stack-row { display:flex; flex-wrap:wrap; gap:6px; }
         .stack-chip { font-family:'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; }
+        .project-link { margin-top:16px; display:inline-flex; align-items:center; gap:6px; color:var(--teal); font:12px 'JetBrains Mono',monospace; }
+        .project-link:hover { color:var(--amber); }
 
         /* ---- experience ---- */
         .exp-card {
@@ -409,7 +358,7 @@ export default function Portfolio() {
       <nav className="nav">
         <div className="nav-brand">
           <span className="brand-dot" />
-          sadikh<span style={{ color: TOKENS.textDim }}>@korommak</span>
+          mbaye<span style={{ color: TOKENS.textDim }}>@portfolio</span>
         </div>
         <div className="nav-links">
           <a href="#apropos">À propos</a>
@@ -427,14 +376,7 @@ export default function Portfolio() {
           <SectionLabel index="01">À propos</SectionLabel>
           <Reveal>
             <p className="about-body">
-              Actuellement en <strong>Licence 3 Informatique</strong> à l'Université Cheikh
-              Anta Diop de Dakar, je navigue entre plusieurs couches de la stack technique :
-              de la <strong>compilation d'un noyau Linux</strong> jusqu'à la conception
-              d'interfaces web en React. J'aime comprendre le pourquoi des choses avant le
-              comment — un réflexe qui me sert autant en administration systèmes qu'en
-              gestion de projet. Je complète actuellement mon parcours par un stage à la{" "}
-              <strong>Direction de la Protection et de la Surveillance des Pêches (DPSP)</strong>{" "}
-              à Dakar.
+              Diplômé en <strong>Licence 3 Informatique</strong> à l’Université Cheikh Anta Diop de Dakar en 2026, je suis développeur Web Full-Stack Junior. Lors de mon stage à l’<strong>Agence Nationale de la Statistique et de la Démographie (ANSD)</strong>, j’ai développé une application CTI pour le centre d’appels, intégrée au standard Yeastar Cloud. Mes projets couvrent aussi le Web avec Django, le mobile Android et le développement C++ avec Qt.
             </p>
           </Reveal>
         </div>
@@ -475,11 +417,10 @@ export default function Portfolio() {
                   <p>{p.desc}</p>
                   <div className="stack-row">
                     {p.stack.map((s) => (
-                      <span className="stack-chip" key={s}>
-                        {s}
-                      </span>
+                      <span className="stack-chip" key={s}>{s}</span>
                     ))}
                   </div>
+                  {p.href && <a className="project-link" href={p.href} target="_blank" rel="noreferrer">Voir le code <Link2 size={14} /></a>}
                 </div>
               </Reveal>
             ))}
@@ -496,16 +437,9 @@ export default function Portfolio() {
                 <ShieldCheck size={20} strokeWidth={2} />
               </div>
               <div>
-                <h3>Stagiaire</h3>
-                <div className="exp-org">
-                  Direction de la Protection et de la Surveillance des Pêches (DPSP) — Corniche Ouest, Dakar
-                </div>
-                <p>
-                  Immersion dans l'organisation d'une direction publique : structure
-                  organisationnelle, missions des divisions (DSPA, DOPS, DIC) et bureaux
-                  rattachés, à travers l'étude de documents administratifs officiels.
-                  Rédaction d'un rapport de stage complet.
-                </p>
+                <h3>Développeur Web Full-Stack — Stage</h3>
+                <div className="exp-org">Agence Nationale de la Statistique et de la Démographie (ANSD) · Août – octobre 2026</div>
+                <p>Développement d’une plateforme web de centre d’appels avec React, Express, Socket.IO et MySQL, intégrée à l’API Yeastar Cloud. Réalisation du Screen Pop, du suivi des appels et tickets de réclamation, de campagnes importées depuis Excel et de l’activation des comptes par e-mail. Mise en place d’un simulateur téléphonique et rédaction d’un guide de déploiement Windows/Linux.</p>
               </div>
             </div>
           </Reveal>
@@ -516,24 +450,16 @@ export default function Portfolio() {
         <div className="contact-inner">
           <Reveal>
             <h2>Discutons</h2>
-            <p>Ouvert aux opportunités de stage, de collaboration ou simplement pour échanger.</p>
+            <p>Ouvert aux opportunités de développeur Web Junior et aux collaborations.</p>
             <div className="contact-links">
-              <a className="clink" href="mailto:ton.email@example.com">
-                <Mail size={15} /> ton.email@example.com
-              </a>
-             <a className="clink" href="https://github.com/ton-pseudo" target="_blank" rel="noreferrer">
-  <Link2 size={15} /> GitHub
-</a>
-<a className="clink" href="https://linkedin.com/in/ton-profil" target="_blank" rel="noreferrer">
-  <Link2 size={15} /> LinkedIn
-</a>
+              <a className="clink" href="https://github.com/sadikh21" target="_blank" rel="noreferrer"><Link2 size={15} /> GitHub · sadikh21</a>
             </div>
           </Reveal>
         </div>
       </section>
 
       <footer>
-        <span className="mono">sadikh@korommak</span> — UCAD, Dakar · {new Date().getFullYear()}
+        <span className="mono">Mbaye Diouf</span> — UCAD, Dakar · {new Date().getFullYear()}
       </footer>
     </div>
   );
